@@ -29,7 +29,11 @@ const years = ref<string[]>([])
 
 const generateYears = () => {
   const uniqueYears = Array.from(
-    new Set(props.launches.map(l => l.launch_year?.toString()).filter(Boolean))
+    new Set(
+      props.launches
+        .map(l => l.launch_year?.toString())
+        .filter((year): year is string => Boolean(year))
+    )
   ).sort((a, b) => Number(b) - Number(a))
   years.value = uniqueYears
 }
